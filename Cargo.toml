@@ -1,0 +1,31 @@
+[package]
+name = "atk-mouse-battery"
+version = "0.1.0"
+edition = "2021"
+description = "Lightweight Windows system-tray battery monitor for ATK A9 Plus (NearLink / 2.4G)"
+license = "MIT"
+
+[dependencies]
+tray-icon = { version = "0.21.2", default-features = false }
+tao = "0.34"
+hidapi = "2.6"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.60", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Console",
+    "Win32_System_DataExchange",
+    "Win32_System_Memory",
+    "Win32_System_Registry",
+] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
